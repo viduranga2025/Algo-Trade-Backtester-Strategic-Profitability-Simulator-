@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoTest | Strategy Backtester</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="algo-ui">
+    <div class="sidebar">
+        <div class="logo">ALGO</div>
+        <nav class="strategy-nav">
+            <!-- Navigation Action: Strategy Selection -->
+            <div class="nav-item active" onclick="Backtester.run('Scalping', this)">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Scalping</span>
+            </div>
+            <div class="nav-item" onclick="Backtester.run('Swing', this)">
+                <i class="fa-solid fa-arrows-left-right"></i>
+                <span>Swing</span>
+            </div>
+            <div class="nav-item" onclick="Backtester.run('LongTerm', this)">
+                <i class="fa-solid fa-mountain"></i>
+                <span>Long Term</span>
+            </div>
+        </nav>
+    </div>
+
+    <main class="dashboard">
+        <header>
+            <h1 id="strategy-display">Strategy: Scalping</h1>
+            <button class="btn-run" onclick="Backtester.rerun()">Rerun Test</button>
+        </header>
+
+        <div class="report-grid">
+            <div class="card metrics">
+                <h3>Key Metrics</h3>
+                <div id="metrics-data">
+                    <!-- Dynamic Stats -->
+                </div>
+            </div>
+            <div class="card log">
+                <h3>Trade History</h3>
+                <div id="trade-log" class="scroll-box"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
